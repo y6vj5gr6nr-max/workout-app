@@ -1,0 +1,702 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2775.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="de" class="dark"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Ganzkörper Workout Tracker&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tailwind.config = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>darkMode: 'class',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>theme: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>extend: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>fontFamily: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>sans: ['Inter', 'sans-serif'],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>colors: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>surface: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>800: '#1e293b',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>900: '#111827',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>950: '#090d16',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>limeAccent: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>400: '#38bdf8',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>500: '#0ea5e9',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #090d16;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #f8fafc;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-tap-highlight-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overscroll-behavior-y: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Dezente Scrollbar für Mobilgeräte */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-track {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #1e293b;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 9999px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Pulsierender Ring für laufenden Timer */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes pulse-ring {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0% { transform: scale(0.96); opacity: 0.8; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>50% { transform: scale(1.03); opacity: 0.4; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>100% { transform: scale(0.96); opacity: 0.8; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.timer-active-ring {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: pulse-ring 1.6s ease-in-out infinite;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="font-sans antialiased min-h-screen flex flex-col max-w-md mx-auto bg-surface-950 text-slate-100 pb-28"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="sticky top-0 z-30 bg-surface-950/90 backdrop-blur-md border-b border-surface-800/80 px-4 py-3.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-[11px] font-bold uppercase tracking-widest text-limeAccent-400"&gt;Ganzkörper · 4 Wochen&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h1 class="text-xl font-extrabold tracking-tight text-white"&gt;Workout Tracker&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button type="button" id="soundToggleBtn" onclick="toggleSound()" class="p-2.5 rounded-xl bg-surface-900 border border-surface-800 text-slate-300 hover:text-white active:scale-95 transition" aria-label="Ton umschalten"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg id="soundIconOn" class="w-4 h-4 text-limeAccent-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg id="soundIconOff" class="w-4 h-4 text-slate-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;line x1="23" y1="9" x2="17" y2="15"&gt;&lt;/line&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;line x1="17" y1="9" x2="23" y2="15"&gt;&lt;/line&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="px-3 py-1.5 rounded-xl bg-surface-900 border border-surface-800 text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400"&gt;Workouts&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p id="totalWorkoutsBadge" class="text-sm font-extrabold text-limeAccent-400 leading-none"&gt;0&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Wochen-Auswahl (Woche 1–4) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-4 gap-2 mt-3.5" id="weekSelector"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Wird per JS befüllt --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Hauptbereich --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="flex-1 px-4 pt-4 space-y-5"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- 1. Wochen-Tracker ("Deine Woche") mit flexibler Tageswahl --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section class="bg-surface-900 rounded-2xl p-4 border border-surface-800 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-sm font-bold text-white uppercase tracking-wider"&gt;Deine Woche&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span id="weekProgressBadge" class="text-xs font-semibold text-limeAccent-400 bg-sky-500/15 px-2.5 py-1 rounded-full"&gt;0 / 3 Tage&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button type="button" id="editDaysBtn" onclick="toggleEditDays()" class="text-[11px] font-bold px-2.5 py-1 rounded-full border border-surface-700 bg-surface-950 text-slate-300 hover:text-white active:scale-95 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Bearbeiten</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="weekCalendarStrip" class="grid grid-cols-7 gap-1.5 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Wird per JS befüllt --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="weekCalendarHint" class="text-[11px] text-slate-400 mt-2.5 text-center"&gt;Tippe auf einen Trainingstag, um ihn abzuhaken.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- 2. Aktive Runde &amp; Fortschritt --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section class="bg-gradient-to-br from-surface-900 to-[#0f172a] rounded-2xl p-4 border border-surface-800 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-[11px] font-bold uppercase tracking-wider text-slate-400"&gt;Aktuelles Ziel&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-lg font-extrabold text-white" id="roundHeader"&gt;Runde 1 von 3&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-1.5" id="roundDots"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Runden-Indikatoren --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="w-full h-2.5 bg-surface-950 rounded-full overflow-hidden border border-surface-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="exerciseProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-limeAccent-400 rounded-full transition-all duration-300" style="width: 0%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between mt-2 text-xs text-slate-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span id="exerciseCountLabel"&gt;0 von 5 Übungen erledigt&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span id="weekFocusLabel" class="text-limeAccent-400 font-semibold"&gt;Technik &amp; Basis&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- 3. Pausen- &amp; Plank-Timer --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section class="bg-surface-900 rounded-2xl p-4 border border-surface-800 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-sm font-bold text-white uppercase tracking-wider"&gt;Timer&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button type="button" onclick="setTimerPreset(30)" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-surface-950 border border-surface-800 text-slate-300 hover:border-limeAccent-400 hover:text-white active:scale-95 transition"&gt;30s&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button type="button" onclick="setTimerPreset(45)" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-surface-950 border border-surface-800 text-slate-300 hover:border-limeAccent-400 hover:text-white active:scale-95 transition"&gt;45s&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button type="button" onclick="setTimerPreset(60)" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-surface-950 border border-surface-800 text-slate-300 hover:border-limeAccent-400 hover:text-white active:scale-95 transition"&gt;60s&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="relative flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="timerRing" class="w-20 h-20 rounded-full border-4 border-surface-800 flex items-center justify-center bg-surface-950 transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="timerDisplay" class="text-2xl font-black tabular-nums text-white"&gt;00:45&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex-1 flex flex-col gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button type="button" id="timerStartPauseBtn" onclick="toggleTimer()" class="w-full py-2.5 rounded-xl bg-limeAccent-400 text-slate-950 font-extrabold text-sm hover:bg-sky-300 active:scale-[0.98] transition shadow-lg shadow-sky-500/20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Timer starten</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button type="button" onclick="resetTimer()" class="w-full py-2 rounded-xl bg-surface-950 border border-surface-800 text-slate-300 font-semibold text-xs hover:text-white active:scale-[0.98] transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Zurücksetzen</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- 4. Übungsliste --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between px-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-sm font-bold text-white uppercase tracking-wider"&gt;Übungen&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button type="button" onclick="resetCurrentRound()" class="text-xs font-semibold text-slate-400 hover:text-limeAccent-400 transition"&gt;Runde zurücksetzen&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="exerciseList" class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Wird per JS befüllt --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Fixierte untere Aktionsleiste --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-950/95 backdrop-blur-md border-t border-surface-800/80 px-4 py-3 z-30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button type="button" id="nextRoundBtn" onclick="handleMainAction()" class="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-limeAccent-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/25 active:scale-[0.98] transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Runde 1 abschließen</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Dezentes Toast / Message Box (statt alert) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="toastBox" class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-sm bg-surface-900 border border-limeAccent-400/60 text-white px-4 py-3 rounded-2xl shadow-2xl z-50 transition-all duration-300 opacity-0 pointer-events-none translate-y-[-12px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="toastTitle" class="text-sm font-extrabold text-limeAccent-400"&gt;Hinweis&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="toastMessage" class="text-xs text-slate-300 mt-0.5"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Konfiguration der 4 Trainingswochen ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const WEEK_CONFIG = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>1: { rounds: 3, reps: '10–12 Wdh.', plank: '30 Sek.', focus: 'Technik &amp; Basis' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>2: { rounds: 3, reps: '12–15 Wdh.', plank: '40 Sek.', focus: 'Volumen steigern' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>3: { rounds: 4, reps: '12–15 Wdh.', plank: '45 Sek.', focus: 'Intensität erhöhen' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>4: { rounds: 4, reps: '15 Wdh.', plank: '60 Sek.', focus: 'Fokus &amp; Ausdauer' }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Übungen (Bildpfade mit automatischem Platzhalter-Fallback) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const EXERCISES = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: 'squats',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name: 'Kniebeugen',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>target: 'Beine &amp; Gesäß',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>imageSrc: 'kniebeugen.JPEG',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tip: 'Rücken gerade halten, Knie in Richtung Zehenspitzen führen.'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: 'pushups',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name: 'Liegestütze',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>target: 'Brust, Schultern &amp; Trizeps',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>imageSrc: 'liegestütze.JPEG',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tip: 'Körper als gerade Linie halten. Bei Bedarf auf den Knien ausführen.'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: 'bridge',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name: 'Glute Bridge',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>target: 'Gesäß &amp; unterer Rücken',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>imageSrc: 'glute-bridge.JPEG',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tip: 'Oben kurz anspannen und Hüfte kontrolliert wieder absenken.'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: 'plank',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name: 'Plank (Unterarmstütz)',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>target: 'Core &amp; Rumpfstabilität',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>imageSrc: 'plank.JPEG',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>isTimed: true,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tip: 'Bauch fest anspannen, Hüfte weder durchhängen lassen noch zu hoch.'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: 'lunges',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name: 'Ausfallschritte',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>target: 'Beine &amp; Balance',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>imageSrc: 'ausfallschritte.JPEG',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tip: 'Pro Seite abwechselnd ausführen, Oberkörper aufrecht halten.'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Wochentage (Mo-So) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const DAYS_OF_WEEK = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'mo', label: 'MO' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'di', label: 'DI' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'mi', label: 'MI' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'do', label: 'DO' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'fr', label: 'FR' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'sa', label: 'SA' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'so', label: 'SO' }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const STORAGE_KEY = 'workout_tracker_state_v2';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- App-Zustand ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let state = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedWeek: 1,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentRound: 1,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>completedExercises: {},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>trainingDays: ['mo', 'mi', 'fr'],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>checkedDays: {},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>totalWorkouts: 0,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>soundEnabled: true</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let isEditingDays = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Timer-Variablen ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let timerSeconds = 45;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let timerInitialSeconds = 45;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let timerInterval = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let isTimerRunning = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let audioCtx = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Initialisierung ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function init() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>loadState();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateTimerDisplay();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function loadState() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const raw = localStorage.getItem(STORAGE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (raw) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const parsed = JSON.parse(raw);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>state = { ...state, ...parsed };</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (!Array.isArray(state.trainingDays) || state.trainingDays.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>state.trainingDays = ['mo', 'mi', 'fr'];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.warn('LocalStorage konnte nicht gelesen werden:', e);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function saveState() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(state));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.warn('LocalStorage konnte nicht gespeichert werden:', e);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Audio (kurzer Piepton via Web Audio API) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function playBeep(freq = 660, duration = 0.12) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!state.soundEnabled) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!audioCtx) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>audioCtx = new (window.AudioContext || window.webkitAudioContext)();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const osc = audioCtx.createOscillator();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const gain = audioCtx.createGain();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>osc.type = 'sine';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>osc.frequency.value = freq;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>gain.gain.value = 0.08;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>osc.connect(gain);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>gain.connect(audioCtx.destination);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>osc.start();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>osc.stop(audioCtx.currentTime + duration);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Ignorieren, falls Browser Audio blockiert</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleSound() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.soundEnabled = !state.soundEnabled;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderSoundIcon();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderSoundIcon() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const onIcon = document.getElementById('soundIconOn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const offIcon = document.getElementById('soundIconOff');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.soundEnabled) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>onIcon.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>offIcon.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>onIcon.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>offIcon.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Toast Benachrichtigung ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let toastTimeout = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showToast(title, message) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const box = document.getElementById('toastBox');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('toastTitle').textContent = title;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('toastMessage').textContent = message;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-12px]');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box.classList.add('opacity-100', 'translate-y-0');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearTimeout(toastTimeout);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>toastTimeout = setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>box.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-12px]');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>box.classList.remove('opacity-100', 'translate-y-0');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 2600);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Rendering ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderAll() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderSoundIcon();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('totalWorkoutsBadge').textContent = state.totalWorkouts;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderWeekSelector();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderWeekCalendar();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderRoundProgress();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderExercises();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderMainButton();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderWeekSelector() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const container = document.getElementById('weekSelector');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let w = 1; w &lt;= 4; w++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const isSelected = state.selectedWeek === w;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const btn = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.type = 'button';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.onclick = () =&gt; selectWeek(w);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.className = `py-2 rounded-xl text-xs font-bold border transition active:scale-95 ${</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>isSelected</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>? 'bg-limeAccent-400 text-slate-950 border-limeAccent-400 shadow-md shadow-sky-500/20'</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>: 'bg-surface-900 text-slate-300 border-surface-800 hover:border-surface-700'</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.textContent = `Woche ${w}`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.appendChild(btn);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function selectWeek(week) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.selectedWeek = week;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const maxRounds = WEEK_CONFIG[week].rounds;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.currentRound &gt; maxRounds) state.currentRound = maxRounds;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderWeekCalendar() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const strip = document.getElementById('weekCalendarStrip');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const editBtn = document.getElementById('editDaysBtn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const hint = document.getElementById('weekCalendarHint');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>strip.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const activeDays = Array.isArray(state.trainingDays) &amp;&amp; state.trainingDays.length &gt; 0</p>
+<p class="p1"><span class="Apple-converted-space">                </span>? state.trainingDays</p>
+<p class="p1"><span class="Apple-converted-space">                </span>: ['mo', 'mi', 'fr'];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>editBtn.textContent = isEditingDays ? 'Fertig' : 'Bearbeiten';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>editBtn.className = isEditingDays</p>
+<p class="p1"><span class="Apple-converted-space">                </span>? 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-limeAccent-400 text-slate-950 active:scale-95 transition'</p>
+<p class="p1"><span class="Apple-converted-space">                </span>: 'text-[11px] font-bold px-2.5 py-1 rounded-full border border-surface-700 bg-surface-950 text-slate-300 hover:text-white active:scale-95 transition';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>hint.textContent = isEditingDays</p>
+<p class="p1"><span class="Apple-converted-space">                </span>? 'Tippe auf Wochentage, um sie als Trainingstag (FIT) oder Ruhetag (ZZ) zu setzen.'</p>
+<p class="p1"><span class="Apple-converted-space">                </span>: 'Tippe auf einen Trainingstag, um ihn abzuhaken.';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let doneCount = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>DAYS_OF_WEEK.forEach(day =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const isTraining = activeDays.includes(day.id);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const isDone = !!state.checkedDays[day.id];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (isTraining &amp;&amp; isDone) doneCount++;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const btn = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.type = 'button';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (isEditingDays) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.onclick = () =&gt; toggleTrainingDay(day.id);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.className = `flex flex-col items-center justify-center py-2.5 rounded-xl border transition-all active:scale-95 ${</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>isTraining</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>? 'bg-sky-500/20 border-limeAccent-400 text-limeAccent-400'</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>: 'bg-surface-950 border-dashed border-surface-700 text-slate-500 hover:text-slate-300'</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-[11px] font-bold"&gt;${day.label}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="mt-1.5 text-[10px] font-bold"&gt;${isTraining ? 'FIT' : 'ZZ'}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (isTraining) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.onclick = () =&gt; toggleDay(day.id);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.className = `flex flex-col items-center justify-center py-2.5 rounded-xl border transition-all active:scale-95 ${</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>isDone</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>? 'bg-sky-500/15 border-limeAccent-400 text-limeAccent-400'</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>: 'bg-surface-950 border-surface-800 text-white hover:border-surface-700'</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-[11px] font-bold"&gt;${day.label}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="mt-1.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>isDone ? 'bg-limeAccent-400 text-slate-950 font-black' : 'border border-slate-600 text-transparent'</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}"&gt;✓&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.className = 'flex flex-col items-center justify-center py-2.5 rounded-xl border border-transparent bg-transparent text-slate-500 cursor-default';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-[11px] font-semibold"&gt;${day.label}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="mt-1.5 text-[10px] font-medium"&gt;ZZ&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>strip.appendChild(btn);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('weekProgressBadge').textContent = `${doneCount} / ${activeDays.length} Tage`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleEditDays() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isEditingDays = !isEditingDays;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderWeekCalendar();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleTrainingDay(dayId) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const idx = state.trainingDays.indexOf(dayId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (idx &gt; -1) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (state.trainingDays.length === 1) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast('Mindestens 1 Tag', 'Wähle mindestens einen Trainingstag aus.');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.trainingDays.splice(idx, 1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>delete state.checkedDays[dayId];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.trainingDays.push(dayId);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>playBeep(700, 0.08);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderWeekCalendar();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleDay(dayId) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.checkedDays[dayId] = !state.checkedDays[dayId];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.checkedDays[dayId]) playBeep(740, 0.08);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderWeekCalendar();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderRoundProgress() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cfg = WEEK_CONFIG[state.selectedWeek];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('roundHeader').textContent = `Runde ${state.currentRound} von ${cfg.rounds}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('weekFocusLabel').textContent = cfg.focus;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dots = document.getElementById('roundDots');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>dots.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let r = 1; r &lt;= cfg.rounds; r++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const dot = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dot.className = `w-2.5 h-2.5 rounded-full transition-all ${</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>r &lt; state.currentRound</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>? 'bg-limeAccent-400'</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>: r === state.currentRound</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>? 'bg-sky-400 ring-4 ring-sky-500/25'</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>: 'bg-surface-800'</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dots.appendChild(dot);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const doneCount = EXERCISES.filter(ex =&gt; state.completedExercises[ex.id]).length;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const percent = Math.round((doneCount / EXERCISES.length) * 100);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('exerciseProgressBar').style.width = `${percent}%`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('exerciseCountLabel').textContent = `${doneCount} von ${EXERCISES.length} Übungen erledigt`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderExercises() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const list = document.getElementById('exerciseList');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cfg = WEEK_CONFIG[state.selectedWeek];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>list.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>EXERCISES.forEach(ex =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const isDone = !!state.completedExercises[ex.id];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const volumeLabel = ex.isTimed ? cfg.plank : cfg.reps;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const card = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>card.className = `rounded-2xl p-3 border transition-all flex items-center gap-3 ${</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>isDone</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>? 'bg-sky-500/10 border-limeAccent-400/60'</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>: 'bg-surface-900 border-surface-800'</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>card.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;img</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>src="${ex.imageSrc}"</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>alt="${ex.name}"</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>onerror="this.onerror=null;this.src='https://placehold.co/120x120/111827/38bdf8?text=${encodeURIComponent(ex.name.slice(0, 2).toUpperCase())}';"</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>class="w-16 h-16 rounded-xl object-cover bg-surface-950 border border-surface-800 shrink-0"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex-1 min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-sm font-bold truncate ${isDone ? 'text-limeAccent-400 line-through' : 'text-white'}"&gt;${ex.name}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-[11px] text-slate-400 truncate"&gt;${ex.target}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-2 mt-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-surface-950 border border-surface-800 text-limeAccent-400"&gt;${volumeLabel}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>type="button"</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>onclick="toggleExercise('${ex.id}')"</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>class="w-11 h-11 rounded-xl flex items-center justify-center border transition active:scale-90 shrink-0 ${</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>isDone</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>? 'bg-limeAccent-400 border-limeAccent-400 text-slate-950 font-black shadow-md shadow-sky-500/20'</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>: 'bg-surface-950 border-surface-700 text-slate-500 hover:border-limeAccent-400'</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}"</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>aria-label="${ex.name} abhaken"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>${isDone ? '✓' : ''}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>list.appendChild(card);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleExercise(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.completedExercises[id] = !state.completedExercises[id];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.completedExercises[id]) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>playBeep(680, 0.08);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderRoundProgress();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderExercises();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderMainButton();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function resetCurrentRound() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.completedExercises = {};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderRoundProgress();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderExercises();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderMainButton();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderMainButton() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const btn = document.getElementById('nextRoundBtn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cfg = WEEK_CONFIG[state.selectedWeek];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.currentRound &lt; cfg.rounds) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.textContent = `Runde ${state.currentRound} abschließen →`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.textContent = 'Workout beenden &amp; speichern';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function handleMainAction() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cfg = WEEK_CONFIG[state.selectedWeek];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.currentRound &lt; cfg.rounds) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.currentRound++;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.completedExercises = {};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>playBeep(880, 0.14);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showToast('Nächste Runde!', `Weiter geht's mit Runde ${state.currentRound} von ${cfg.rounds}.`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>window.scrollTo({ top: 0, behavior: 'smooth' });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>finishAndSaveWorkout();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function finishAndSaveWorkout() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.totalWorkouts++;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dayMap = { 0: 'so', 1: 'mo', 2: 'di', 3: 'mi', 4: 'do', 5: 'fr', 6: 'sa' };</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const todayKey = dayMap[new Date().getDay()];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (todayKey &amp;&amp; state.trainingDays.includes(todayKey)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.checkedDays[todayKey] = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.currentRound = 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.completedExercises = {};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>playBeep(980, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast('Stark gemacht!', 'Dein Workout wurde gespeichert und gezählt.');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.scrollTo({ top: 0, behavior: 'smooth' });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Timer-Logik ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function setTimerPreset(seconds) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pauseTimer();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>timerInitialSeconds = seconds;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>timerSeconds = seconds;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateTimerDisplay();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateTimerDisplay() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const secs = String(timerSeconds % 60).padStart(2, '0');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleTimer() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (isTimerRunning) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>pauseTimer();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>startTimer();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function startTimer() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (timerSeconds &lt;= 0) timerSeconds = timerInitialSeconds;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isTimerRunning = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('timerStartPauseBtn').textContent = 'Pause';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('timerRing').classList.add('border-limeAccent-400', 'timer-active-ring');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('timerRing').classList.remove('border-surface-800');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>timerInterval = setInterval(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>timerSeconds--;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateTimerDisplay();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (timerSeconds &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>pauseTimer();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>playBeep(880, 0.25);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast('Zeit abgelaufen!', 'Weiter zur nächsten Übung.');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>timerSeconds = timerInitialSeconds;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>updateTimerDisplay();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 1000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function pauseTimer() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isTimerRunning = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearInterval(timerInterval);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('timerStartPauseBtn').textContent = 'Timer starten';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('timerRing').classList.remove('border-limeAccent-400', 'timer-active-ring');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('timerRing').classList.add('border-surface-800');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function resetTimer() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pauseTimer();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>timerSeconds = timerInitialSeconds;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateTimerDisplay();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// App starten</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.onload = init;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
